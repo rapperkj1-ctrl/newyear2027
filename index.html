@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>충교협 새해 퍼즐 연하장</title>
+<meta name="description" content="2027년 정미년 새해 인사용 3D 팝업 퍼즐 연하장. 조각을 맞추면 입체 연하장이 펼쳐집니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="새해 연하장이 도착했어요 🌅">
+<meta property="og:description" content="퍼즐을 맞추면 2027년 입체 연하장이 펼쳐집니다.">
+<meta property="og:image" content="https://rapperkj1-ctrl.github.io/newyear2027/og-2027-v1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rapperkj1-ctrl.github.io/newyear2027/og-2027-v1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
+<style>
+:root{
+  --bg:#174536;--on:#fdf5e2;--paper:#fffaf0;--ink:#1d3a30;
+  --key:#d8452f;--keyink:#fff;--key2:#b83423;--line:#8aa598;--focus:#f0a25c;
+  --veil:rgba(13,42,32,.80);--doneink:#1d3a30;--tw:700;
+  --title:'Gowun Batang','Noto Serif KR','AppleMyungjo','Batang',serif;
+  --body:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --letter:'Gowun Batang','Noto Serif KR','AppleMyungjo','Batang',serif;
+  --dawn:radial-gradient(circle at 60% 35%,#f4b076,#f9d9a4 45%,#e9e6cf);
+  --pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20150%20150%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2320543f%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M10%2058Q26%2030%2042%2058M28%2058Q46%2022%2066%2058M52%2058Q66%2036%2080%2058M20%2068H72%22/%3E%3Cpath%20d%3D%22M108%20134L92%20112M108%20134L100%20106M108%20134V104M108%20134L116%20106M108%20134L124%20112%22/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;height:100dvh;margin:0;padding:0}
+body{
+  color-scheme:light;background:var(--bg);color:var(--on);
+  font:17px/1.55 var(--body);overflow:hidden;word-break:keep-all;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--pat) 0 0/150px}
+body::after{background:var(--dawn);opacity:0;transition:opacity 1.4s}
+body.done::after{opacity:1}
+button{
+  font:inherit;min-height:44px;padding:6px 14px;border-radius:8px;
+  border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;
+  touch-action:manipulation;
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#app{
+  height:100%;height:100dvh;display:flex;flex-direction:column;align-items:stretch;
+  padding-top:env(safe-area-inset-top,0px);
+}
+/* 상단 3px 진행 바 (제미나이 제안) */
+#prog-track{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(253,245,226,.14);z-index:20;pointer-events:none}
+#prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#d8452f 0%,#f0a25c 100%);transition:width .35s cubic-bezier(.22,1,.36,1)}
+
+header{text-align:center;padding:12px 16px 4px;flex-shrink:0}
+h1{font:var(--tw) clamp(21px,5.8vw,31px)/1.22 var(--title);margin:0}
+header p{margin:3px 0 0;font-size:15px;opacity:.92}
+#filetip{
+  margin:5px 12px 0;padding:6px 10px;border-radius:8px;
+  background:rgba(255,250,240,.15);font-size:13px;line-height:1.4;text-align:center;
+}
+#stage{flex:1;position:relative;min-height:120px;width:100%}
+canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+footer{
+  flex-shrink:0;
+  padding:6px 12px calc(12px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;font-size:15px;
+}
+footer .seg{display:flex}
+.seg button{border-radius:0;margin-left:-1.5px;padding:6px 11px}
+.seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.seg button:last-child{border-radius:0 8px 8px 0}
+.seg [aria-pressed=true]{background:var(--on);color:var(--bg);border-color:var(--on)}
+#stat{width:100%;text-align:center;margin:0;font-size:14px}
+.main{background:var(--key);border-color:var(--key);color:var(--keyink);font-weight:700}
+body.done footer button:not(.main){background:var(--paper);color:var(--ink);border-color:var(--paper)}
+body.done header,body.done #stat{color:var(--doneink)}
+
+/* 폴백 2D 편지 모달 (3D 미지원 구형 기기 & 미리보기용) */
+.veil{
+  position:fixed;inset:0;background:var(--veil);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:70;
+}
+.letter{
+  position:relative;width:100%;max-width:520px;background:var(--paper);color:var(--ink);
+  border-radius:8px;padding:0 0 22px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+  animation:up .55s cubic-bezier(.2,.9,.3,1.05);overflow:hidden;margin:auto;
+}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.letter .pic{width:100%;height:185px;overflow:hidden;background:#f4d3b0}
+.letter .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
+.letter div.t{padding:20px 24px 0;font:18px/1.8 var(--letter);-webkit-user-select:text;user-select:text}
+.letter p{margin:0 0 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.letter .to,.letter .from{font-weight:700}
+.letter .from{text-align:right}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.letter .row{justify-content:center;padding:8px 18px 0}
+.letter button:not(.main),#make button:not(.main){color:var(--key2);border-color:var(--key2)}
+.letter .main,#make .main{background:var(--key2);border-color:var(--key2);color:#fff}
+
+/* 나도 카드 보내기 화면 (3D 카드 위 z-index 60) */
+#make{
+  position:fixed;inset:0;background:var(--paper);color:var(--ink);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:60;
+  -webkit-user-select:text;user-select:text;
+}
+#make form{max-width:600px;margin:auto;padding:24px 18px calc(40px + env(safe-area-inset-bottom,0px))}
+h2{font:var(--tw) 28px/1.2 var(--title);margin:0 0 6px}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,textarea{
+  width:100%;font:16px/1.55 var(--body);padding:10px 12px;
+  border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+  -webkit-user-select:text;user-select:text;
+}
+#make .seg{margin-top:14px;display:flex;flex-wrap:nowrap}
+#make .seg button{flex:1}
+#make .seg button[aria-pressed=true]{background:var(--key2);color:#fff;border-color:var(--key2)}
+#make .row{margin-top:14px}
+#make small{display:block;font-size:13px;line-height:1.45;margin-top:6px;color:#4a6058}
+#say{min-height:24px;margin:10px 0 0;font-weight:700;font-size:15px;color:var(--key2)}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+뒤에 붙이기 -->
+<style>
+/* ===== 3D 팝업 연하장 (k3) ===== */
+.k3{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;overflow:hidden;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.k3[hidden]{display:none}
+/* 배경·빛은 3D 바깥 형제로 둔다: opacity가 3D를 평평하게 만들지 않도록 */
+.k3-bg{position:absolute;left:0;top:0;right:0;bottom:0;opacity:0;
+  background:linear-gradient(180deg,#7d2f3a 0%,#c9583f 38%,#f0a35e 72%,#fbdca6 100%)}
+.k3-glow{position:absolute;left:50%;top:36%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,226,150,.95) 0%,rgba(255,196,96,.5) 16%,rgba(255,170,90,.18) 34%,rgba(255,170,90,0) 56%)}
+/* perspective는 여기 한 곳. 이 안쪽 요소에는 overflow/opacity/filter/mask/clip-path 금지 */
+.k3-stage{position:absolute;left:0;top:0;right:0;bottom:0;
+  -webkit-perspective:1600px;perspective:1600px;-webkit-perspective-origin:50% 50%;perspective-origin:50% 50%}
+.k3-card,.k3-cover,.k3-wall{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.k3-card{position:absolute;top:0;-webkit-transform-origin:50% 0 0;transform-origin:50% 0 0;will-change:transform}
+.k3-cover{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-transform-origin:50% 0 0;transform-origin:50% 0 0}
+.k3-face,.k3-wall,.k3-layer{position:absolute;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.k3-face{left:0;top:0;width:100%;height:100%;-webkit-transform:translateZ(1.6px);transform:translateZ(1.6px)}
+.k3-face canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.k3-snap{transition:opacity .7s ease}
+.k3-wall{left:0;top:0;width:100%;height:100%;-webkit-transform:rotateX(180deg);transform:rotateX(180deg)}
+.k3-layer{display:block}
+.k3-edge{position:absolute;left:0;bottom:-1.6px;width:100%;height:3.2px;background:#d9c7a4;-webkit-transform:rotateX(90deg);transform:rotateX(90deg)}
+.k3-page{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:0 0 6px 6px;
+  background:linear-gradient(180deg,#d8cbb2 0,#efe6d3 3%,#fffdf7 13%,#fffdf7 100%);
+  border-top:2px solid #e5b86f;box-shadow:inset 0 0 0 1px rgba(214,140,69,.28),0 1px 0 #e6dac0,0 2px 0 #d9c7a4,0 3px 0 #e6dac0,0 4px 0 #c9b58e,0 22px 34px rgba(70,20,10,.38)}
+.k3-letter{position:absolute;left:8%;right:8%;top:9%;bottom:6%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  color:#3b2a22;font-family:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",AppleMyungjo,Batang,serif;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;outline:none;touch-action:none}
+.k3.is-read .k3-letter{touch-action:pan-y}
+.k3-letter b{display:block;color:#1c5a48;font-size:1.12em;margin-bottom:.5em}
+.k3-letter p{margin:0;white-space:pre-wrap}
+.k3-letter i{display:block;font-style:normal;text-align:right;color:#a8392b;margin-top:.8em}
+.k3-shade{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:#3a140c;opacity:0}
+.k3-fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.k3-bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;opacity:0;visibility:hidden;transition:opacity .5s;
+  padding:10px 16px 16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.k3.is-open .k3-bar{opacity:1;visibility:visible}
+.k3-bar button{min-height:44px;padding:0 16px;border:0;border-radius:22px;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer;background:#fffdf7;color:#1c5a48;box-shadow:0 4px 14px rgba(60,20,10,.22)}
+.k3-bar button.k3-main{background:linear-gradient(135deg,#1c5a48,#144234);color:#fffdf7}
+.k3-bar button:focus-visible{outline:3px solid #fffdf7;outline-offset:3px}
+@media (max-width:340px){.k3-bar button{padding:0 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<div id="prog-track" aria-hidden="true"><div id="prog-fill"></div></div>
+<div id="app">
+  <header>
+    <h1 id="h">새해 연하장이 도착했습니다</h1>
+    <p id="sub">조각을 끌어 맞추면 3D 연하장이 펼쳐집니다.</p>
+    <p id="filetip" hidden>퍼즐이 잘 안 움직이면 오른쪽 위 메뉴(⋮)에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.</p>
+  </header>
+  <div id="stage">
+    <canvas id="cv" role="img" aria-label="해 뜨는 산과 호수, 눈 덮인 소나무 아래에서 책을 읽는 붉은 양 선생님과 어린 양 두 마리 퍼즐"></canvas>
+  </div>
+  <footer>
+    <p id="stat" role="status">그림을 준비하고 있습니다</p>
+    <p id="live" aria-live="polite"></p>
+    <div class="seg play" role="group" aria-label="조각 수">
+      <button type="button" data-n="12">12조각</button>
+      <button type="button" data-n="20">20조각</button>
+      <button type="button" data-n="30">30조각</button>
+    </div>
+    <button type="button" id="hint" class="play">한 조각 맞추기</button>
+    <button type="button" id="skip" class="play main">연하장 바로 열기</button>
+    <button type="button" id="read" class="main end" hidden>새해 편지 보기</button>
+    <button type="button" id="send" class="end" hidden>나도 보내기</button>
+    <button type="button" id="again" class="end" hidden>다시 맞추기</button>
+    <button type="button" id="mus" aria-pressed="false">음악 켜기</button>
+  </footer>
+</div>
+
+<div class="veil" id="veil" hidden>
+  <div class="letter" role="dialog" aria-modal="true" aria-label="새해 편지">
+    <div class="pic"><img id="lpic" alt="2027 정미년 충교협 연하장 그림"></div>
+    <div class="t"><p class="to" id="lt"></p><p id="lm"></p><p class="from" id="lf"></p></div>
+    <div class="row">
+      <button type="button" class="main" id="lsend">나도 카드 보내기</button>
+      <button type="button" id="lclose">편지 닫기</button>
+    </div>
+  </div>
+</div>
+
+<section id="make" aria-label="카드 보내기" hidden>
+  <form>
+    <h2>나도 카드 보내기</h2>
+    <p style="margin:0;font-size:15px">받는 분과 문구를 적으면 그 내용이 담긴 카드 링크가 만들어집니다.</p>
+    <div class="seg" role="group" aria-label="문구 종류" id="kinds"></div>
+    <label for="fto">받는 분</label>
+    <input id="fto" maxlength="30" placeholder="예: 김하늘 선생님께" autocomplete="off">
+    <label for="fmsg">카드 문구</label>
+    <textarea id="fmsg" rows="5" maxlength="300"></textarea>
+    <label for="ffrom">보내는 분</label>
+    <input id="ffrom" maxlength="30" placeholder="예: 김영훈 드림" autocomplete="off">
+    <label for="flink">카드 링크</label>
+    <textarea id="flink" rows="3" readonly></textarea>
+    <small id="linknote">이름과 문구가 링크 주소 안에 담깁니다. 링크를 가진 사람은 누구나 볼 수 있으니 개인정보는 적지 마세요.</small>
+    <div class="row">
+      <button type="button" class="main" id="copy">공유 / 링크 복사</button>
+      <button type="button" id="copy2">안내 문구와 함께 복사</button>
+      <button type="button" id="prev">편지 미리 보기</button>
+      <button type="button" id="back">카드로 돌아가기</button>
+    </div>
+    <p id="say" role="status"></p>
+  </form>
+</section>
+
+<script>
+보다 먼저 붙이기 -->
+<script>
+/* ===== 3D 팝업 연하장 (외부 라이브러리 없음) =====
+   Card3D.open({ img, rect, snapshot, to, msg, from, onSend }) → 열리면 true, 3D 미지원이면 false */
+var Card3D = (function () {
+  'use strict';
+  var IW = 1280, IH = 1600, P = 1600, OPEN = 142;       // 표지 원본 좌표계, 원근 거리, 펼침 각도
+  // 표지 그림에서 오려 낼 윤곽선(1280x1600 좌표). 추가 이미지 파일이 필요 없다.
+  var CUT = {
+    sheep: 'M664,954 640,976 634,986 626,1011 627,1041 640,1071 657,1087 672,1093 686,1094 686,1102 676,1114 673,1129 657,1135 648,1145 644,1155 644,1179 638,1185 633,1199 635,1214 644,1227 644,1250 649,1262 663,1276 674,1281 674,1302 687,1304 699,1311 717,1313 717,1340 725,1349 746,1349 752,1346 755,1335 767,1335 778,1330 787,1330 798,1338 806,1340 823,1340 835,1334 844,1334 848,1346 856,1350 871,1350 880,1346 883,1323 897,1312 901,1304 905,1302 906,1295 922,1293 937,1281 943,1266 943,1254 957,1242 963,1229 963,1217 959,1208 959,1197 963,1188 961,1169 950,1156 943,1152 943,1138 937,1124 926,1114 916,1110 905,1110 901,1102 901,1094 927,1093 947,1083 959,1071 967,1055 981,1055 981,1001 970,1000 969,993 959,976 941,958 918,946 899,942 870,944 843,955 835,955 827,950 805,951 789,946 779,950 773,956 758,956 738,946 719,942 688,944ZM855,992 868,977 906,983 930,997 940,1014 939,1034 924,1021 907,1013 888,1017 872,1027ZM747,993 730,1027 713,1017 692,1013 676,1021 663,1034 661,1014 670,997 693,983 733,977Z',
+    lambR: 'M1072,1138 1066,1143 1056,1144 1050,1153 1050,1164 1040,1178 1037,1194 1035,1196 1007,1196 993,1205 992,1211 1000,1218 1019,1223 1019,1232 1016,1237 1006,1240 999,1248 998,1264 992,1271 991,1284 998,1296 998,1307 1001,1314 1006,1319 1010,1320 1022,1332 1022,1334 1031,1341 1052,1342 1058,1348 1067,1352 1078,1352 1088,1347 1111,1349 1119,1346 1130,1333 1140,1333 1147,1330 1155,1321 1156,1312 1167,1302 1169,1296 1169,1262 1167,1257 1156,1247 1153,1235 1149,1231 1149,1223 1166,1215 1170,1211 1170,1206 1161,1198 1155,1196 1127,1196 1123,1180 1118,1170 1112,1164 1111,1150 1099,1140Z',
+    lambL: 'M525,1155 511,1159 502,1166 490,1190 485,1211 477,1208 463,1208 451,1212 444,1219 445,1227 451,1232 459,1235 477,1236 487,1233 495,1250 478,1257 458,1272 449,1287 447,1305 449,1313 458,1328 478,1343 506,1353 541,1355 556,1353 578,1346 600,1332 609,1321 615,1305 615,1294 609,1279 604,1272 592,1262 567,1250 575,1233 585,1236 603,1235 617,1227 618,1219 609,1211 599,1208 585,1208 577,1211 572,1190 560,1166 553,1160 543,1156Z',
+    books: 'M1206,1242 1206,1266 1194,1267 1194,1293 1203,1294 1203,1318 1279,1318 1279,1242Z',
+    hanok: 'M935,866 935,885 915,924 928,935 905,960 930,985 930,1095 1210,1095 1210,1076 1202,1075 1202,989 1207,988 1255,993 1262,988 1257,978 1228,964 1207,938 1212,927 1192,886 1190,866 1176,871 949,871Z',
+    boat: 'M598,889 598,999 588,999 588,915 564,934 549,958 543,1002 584,1007 586,1013 522,1014 545,1045 571,1056 690,1056 690,1014 600,1013 602,1010 658,1003 658,988 650,955 631,919Z',
+    pine: 'M223,429 180,438 152,460 134,480 126,480 125,475 113,479 109,485 109,495 104,497 102,506 108,511 108,521 113,528 119,532 131,532 137,537 140,545 149,545 150,551 179,548 181,555 188,555 190,561 199,564 221,561 225,554 238,554 239,559 242,560 242,612 236,638 215,639 202,629 151,606 97,600 60,606 26,624 4,646 0,646 0,680 6,682 6,687 27,688 27,697 20,708 12,708 5,697 5,691 0,691 0,719 18,728 45,725 55,735 65,740 85,740 93,735 101,735 102,751 109,770 120,780 132,780 138,790 137,799 92,797 40,806 5,829 0,829 0,912 6,913 5,923 0,924 0,964 30,959 45,974 65,980 81,979 99,969 108,969 124,980 139,984 154,983 165,979 181,966 203,970 206,1092 200,1234 302,1234 287,1085 283,948 295,938 300,925 315,916 319,906 328,906 337,911 350,911 359,905 366,904 369,899 378,899 381,905 387,906 390,910 415,913 435,904 436,900 441,897 449,897 461,903 479,904 493,897 503,884 531,882 542,872 545,862 557,857 561,852 562,827 552,816 545,813 544,809 539,808 537,797 525,796 524,791 517,791 516,795 508,795 476,773 431,756 407,753 406,737 392,726 385,713 372,707 354,709 337,698 337,689 353,681 355,674 363,674 368,678 369,686 375,689 391,690 401,686 402,682 408,682 412,676 422,676 425,680 442,682 443,678 450,676 461,666 490,662 496,653 497,640 508,639 509,621 498,621 493,606 482,606 479,603 479,593 466,593 417,565 377,558 328,562 327,552 332,551 332,547 337,543 361,542 368,533 374,533 376,524 384,517 389,517 390,496 383,495 382,486 376,480 361,479 362,465 357,465 355,471 347,471 318,451 274,435Z',
+    bird1: 'M343,297 299,278 299,274 309,267 320,255 333,232 333,228 325,229 312,236 306,241 305,245 298,248 287,262 282,262 260,254 242,254 236,251 229,251 224,253 218,262 210,264 219,268 225,277 232,283 247,290 271,291 291,287 337,301Z',
+    bird2: 'M327,434 331,440 335,442 400,422 410,422 436,428 456,427 482,417 494,407 502,394 516,389 502,385 499,378 494,373 487,370 479,370 469,376 443,375 424,380 413,386 407,386 393,369 377,354 359,342 339,336 357,373 368,386 390,403 390,409Z',
+    cloud1: 'M604,261 750,262 752,258 750,256 605,256ZM559,244 559,248 561,249 705,249 709,246 707,243ZM518,202 518,212 522,217 522,220 526,222 528,226 536,229 735,229 739,227 738,226 745,219 745,208 736,199 738,193 738,180 735,176 735,172 722,160 716,158 699,160 693,166 691,165 683,174 681,170 679,170 677,163 672,160 668,154 653,148 639,149 629,154 621,161 607,149 591,143 576,143 575,145 572,144 558,151 547,163 541,179 535,182 533,181 533,183 523,189Z',
+    cloud2: 'M1054,412 1055,416 1058,418 1252,418 1255,415 1256,416 1256,412 1252,409 1057,409ZM993,394 993,397 999,400 1159,400 1198,398 1198,392 1196,391 996,391ZM938,333 938,348 944,361 959,373 1231,373 1239,370 1247,360 1247,346 1245,341 1235,331 1238,322 1238,308 1234,302 1235,300 1236,301 1228,288 1222,283 1203,276 1194,276 1189,279 1185,278 1175,284 1163,298 1159,294 1159,290 1154,282 1153,283 1144,272 1131,265 1128,266 1117,262 1100,265 1088,271 1084,277 1083,276 1077,280 1058,263 1052,260 1050,261 1044,257 1017,256 1011,258 1011,260 1004,260 992,267 982,277 983,278 973,292 968,306 957,308 944,319Z'
+  };
+  var root, card, cover, face, wall, page, letter, shade, bg, glow, fx, bar, readBtn;
+  var layers = [], parts = [], raf = 0, cfg = null, W = 0, H = 0, vw = 0, vh = 0, dpr = 1;
+  var t0 = 0, last = 0, opened = false, reading = 0, readTo = 0, still = false, prevFocus = null, unlockUntil = 0;
+  var tilt = { x: 0, y: 0, tx: 0, ty: 0, down: false, sx: 0, sy: 0 };
+  var from = null, wide = null, read = null;
+
+  function el(tag, cls, parent) { var e = document.createElement(tag); e.className = cls; if (parent) parent.appendChild(e); return e; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function back(t) { var c = 1.35, u = t - 1; return 1 + (c + 1) * u * u * u + c * u * u; }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function setT(e, v) { e.style.webkitTransform = v; e.style.transform = v; }
+
+  function supported() {
+    var s = document.documentElement.style;
+    return ('transformStyle' in s || 'webkitTransformStyle' in s) && !!window.Path2D;
+  }
+
+  function build() {
+    root = el('div', 'k3', document.body); root.hidden = true;
+    root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', '펼쳐진 연하장');
+    bg = el('div', 'k3-bg', root); glow = el('div', 'k3-glow', root);
+    var stage = el('div', 'k3-stage', root);
+    card = el('div', 'k3-card', stage);
+    page = el('div', 'k3-page', card);
+    letter = el('div', 'k3-letter', page); letter.tabIndex = 0;
+    shade = el('div', 'k3-shade', page);
+    cover = el('div', 'k3-cover', card);
+    wall = el('div', 'k3-wall', cover);
+    face = el('div', 'k3-face', cover);
+    el('div', 'k3-edge', cover);
+    fx = el('canvas', 'k3-fx', root);
+    bar = el('div', 'k3-bar', root);
+    readBtn = el('button', 'k3-main', bar); readBtn.type = 'button';
+    readBtn.onclick = function () { readTo = readTo ? 0 : 1; label(); if (readTo) letter.focus({ preventScroll: true }); kick(); };
+    var send = el('button', '', bar); send.type = 'button'; send.textContent = '나도 카드 보내기';
+    send.onclick = function () { if (cfg && cfg.onSend) cfg.onSend(); };
+    var again = el('button', '', bar); again.type = 'button'; again.textContent = '다시 맞추기';
+    again.onclick = function () { if (cfg && cfg.onRestart) cfg.onRestart(); };
+
+    root.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('button')) return;
+      if (readTo && letter.contains(e.target)) return;             // 편지 스크롤은 방해하지 않음
+      tilt.down = true; tilt.sx = e.clientX - tilt.tx * 11; tilt.sy = e.clientY + tilt.ty * 11; kick();
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (tilt.down) { tilt.tx = clamp((e.clientX - tilt.sx) / 11, -14, 14); tilt.ty = clamp((tilt.sy - e.clientY) / 11, -9, 9); }
+      else if (e.pointerType === 'mouse' && opened) { tilt.tx = (e.clientX / vw - .5) * 16; tilt.ty = (.5 - e.clientY / vh) * 10; }
+      else return;
+      kick();
+    });
+    function up() { if (tilt.down) { tilt.down = false; tilt.tx = tilt.ty = 0; kick(); } }
+    root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && readTo) { readTo = 0; label(); readBtn.focus(); kick(); }
+      if (e.key === 'Tab') {                                       // 포커스를 카드 안에 유지
+        var f = [letter].concat([].slice.call(bar.querySelectorAll('button'))), i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    });
+    window.addEventListener('resize', function () { if (!root.hidden) { layout(); kick(); } });
+    document.addEventListener('visibilitychange', function () {     // 카톡이 뒤로 가면 멈추고, 돌아오면 이어서
+      if (root.hidden) return;
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else { t0 += performance.now() - last; last = performance.now(); kick(); }
+    });
+  }
+  function label() { root.classList.toggle('is-read', !!readTo); readBtn.textContent = readTo ? '카드 전체 보기' : '편지 읽기'; }
+
+  /* ---------- 그림 레이어 ---------- */
+  function cv(x, y, w, h, parent, cls) {                           // 원본 좌표 영역만큼의 고해상도 캔버스
+    var k = W / IW, c = el('canvas', cls || 'k3-layer', parent);
+    c.width = Math.ceil(w * k * dpr); c.height = Math.ceil(h * k * dpr);
+    c.style.left = x * k + 'px'; c.style.top = y * k + 'px'; c.style.width = w * k + 'px'; c.style.height = h * k + 'px';
+    var g = c.getContext('2d'); g.scale(k * dpr, k * dpr); g.translate(-x, -y); c._g = g;
+    return c;
+  }
+  function add(z, box, draw) {                                     // z: 카드 폭 대비 튀어나오는 깊이
+    var c = cv(box[0], box[1], box[2], box[3], wall);
+    var oy = (box[1] + box[3]) * W / IW;
+    c.style.webkitTransformOrigin = c.style.transformOrigin = '50% 100% 0';
+    draw(c._g); layers.push({ e: c, z: z, oy: oy }); return c;
+  }
+  function cut(g, names) {                                         // 표지에서 오리기 + 흰 종이 테두리 + 그림자
+    names.forEach(function (n) {
+      var p = new Path2D(CUT[n]), k = W / IW * dpr;
+      g.save(); g.shadowColor = 'rgba(60,20,10,.42)'; g.shadowBlur = 16 * k; g.shadowOffsetY = 9 * k;
+      g.lineJoin = 'round'; g.lineWidth = 11; g.strokeStyle = '#fffaf0'; g.stroke(p); g.restore();
+      g.save(); g.clip(p, 'evenodd'); g.drawImage(cfg.img, 0, 0, IW, IH); g.restore();
+    });
+  }
+  function fill(g, color, d, sh) {
+    g.save(); if (sh) { g.shadowColor = 'rgba(50,30,20,.3)'; g.shadowBlur = 14 * W / IW * dpr; g.shadowOffsetY = -3 * W / IW * dpr; }
+    g.fillStyle = color; g.fill(new Path2D(d)); g.restore();
+  }
+  function disc(g, x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }
+
+  function paint() {
+    wall.textContent = ''; face.textContent = ''; layers = [];
+    add(0, [0, 0, IW, IH], function (g) {                          // 하늘과 해
+      g.fillStyle = '#fbe6bd'; g.fillRect(0, 0, IW, IH);
+      [[832, '#f8d9a3'], [636, '#f5c88b'], [464, '#f4b078'], [328, '#ee9160'], [208, '#dc4430']].forEach(function (r) { disc(g, 848, 505, r[0], r[1]); });
+      disc(g, 824, 476, 166, '#e6583e');
+      g.fillStyle = '#7ab6b4'; g.fillRect(0, 937, IW, IH);
+      var s = g.createLinearGradient(0, 0, 0, IH); s.addColorStop(0, 'rgba(90,30,10,.16)'); s.addColorStop(.12, 'rgba(90,30,10,0)');
+      g.fillStyle = s; g.fillRect(0, 0, IW, IH);
+    });
+    add(.035, [0, 560, IW, 1040], function (g) {                   // 산과 바다
+      fill(g, '#a8b7a4', 'M0,760 L130,580 Q180,530 230,580 L400,720 L590,610 Q640,585 690,625 L890,730 L1040,600 Q1100,550 1160,600 L1280,705 L1280,960 L0,960Z', 1);
+      fill(g, '#fffaf0', 'M1010,632 L1040,602 Q1100,550 1160,602 L1200,640 L1145,627 L1113,662 L1076,627Z');
+      fill(g, '#6f9a86', 'M0,850 L200,760 L420,900 L720,715 Q797,655 875,715 L1055,825 L1215,740 L1280,772 L1280,960 L0,960Z', 1);
+      fill(g, '#fffaf0', 'M704,730 L740,705 Q797,662 855,705 L900,733 L848,730 L813,758 L778,728Z');
+      fill(g, '#3f7c66', 'M750,937 C900,905 960,815 1150,814 C1210,815 1250,825 1280,840 L1280,960 L750,960Z', 1);
+      g.fillStyle = '#5e9f9d'; g.fillRect(0, 937, IW, 34); g.fillStyle = '#7ab6b4'; g.fillRect(0, 969, IW, 640);
+      g.strokeStyle = 'rgba(235,248,244,.65)'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath();
+      [[532, 984, 700], [1120, 1000, 1244], [700, 1050, 860], [1180, 1045, 1290], [330, 1020, 440]].forEach(function (l) { g.moveTo(l[0], l[1]); g.lineTo(l[2], l[1]); }); g.stroke();
+    });
+    add(.075, [500, 125, 780, 310], function (g) { cut(g, ['cloud1', 'cloud2']); });
+    add(.075, [505, 870, 200, 210], function (g) { cut(g, ['boat']); });
+    add(.095, [0, 1040, IW, 560], function (g) {                   // 뒤쪽 눈밭
+      fill(g, '#e1ece4', 'M0,1108 C140,1065 330,1050 560,1092 C760,1130 900,1150 1280,1052 L1280,1600 L0,1600Z', 1);
+      fill(g, '#f3f4ec', 'M0,1215 C160,1160 380,1130 640,1180 C860,1225 1060,1240 1280,1152 L1280,1600 L0,1600Z', 1);
+    });
+    add(.12, [890, 850, 390, 265], function (g) { cut(g, ['hanok']); });
+    add(.155, [0, 415, 585, 840], function (g) { cut(g, ['pine']); });
+    add(.20, [425, 1120, 855, 260], function (g) { cut(g, ['lambL', 'lambR', 'books']); });
+    add(.215, [195, 212, 340, 250], function (g) { cut(g, ['bird1', 'bird2']); });
+    add(.245, [608, 925, 385, 450], function (g) { cut(g, ['sheep']); });
+    add(.27, [0, 1335, IW, 265], function (g) {                    // 글씨가 있는 앞쪽 눈밭
+      var d = 'M0,1386 C200,1350 470,1345 640,1368 S1010,1408 1280,1364 L1280,1600 L0,1600Z';
+      fill(g, '#fffdf7', d, 1); g.save(); g.clip(new Path2D(d)); g.drawImage(cfg.img, 0, 0, IW, IH); g.restore();
+    });
+    // 표지 앞면: 깨끗한 그림 위에 '방금 맞춘 퍼즐' 스냅샷을 덮고 서서히 지운다
+    var a = cv(0, 0, IW, IH, face, ''); a._g.drawImage(cfg.img, 0, 0, IW, IH);
+    var g = a._g.createLinearGradient(0, 0, 0, 70); g.addColorStop(0, 'rgba(70,25,10,.35)'); g.addColorStop(.35, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    a._g.fillStyle = g; a._g.fillRect(0, 0, IW, 70);               // 접힌 선 음영
+    if (cfg.snapshot && !opened) {
+      var s = cfg.snapshot, r = cfg.rect, c = cv(0, 0, IW, IH, face, 'k3-snap'), q = s.getBoundingClientRect(), f = s.width / q.width;
+      c._g.drawImage(s, (r.left - q.left) * f, (r.top - q.top) * f, r.width * f, r.height * f, 0, 0, IW, IH);
+      setTimeout(function () { c.style.opacity = 0; }, 120);
+    }
+  }
+
+  /* ---------- 화면 맞춤: 펼친 카드를 실제로 투영해 보고 배율을 정한다 ---------- */
+  function bounds(s, hy, rx, ry, ang) {
+    var a = ang * Math.PI / 180, x = rx * Math.PI / 180, y = ry * Math.PI / 180, b = [1e9, 1e9, -1e9, -1e9], d = .27 * W;
+    var ny = -Math.sin(a) * -1, nz = -Math.cos(a);                // 벽 안쪽 법선
+    [[H, 0], [0, 0], [H * Math.cos(a), H * Math.sin(a)], [H * Math.cos(a) + d * ny, H * Math.sin(a) + d * nz], [d * ny, d * nz]].forEach(function (p) {
+      [-W / 2, W / 2].forEach(function (px) {
+        var X = px * Math.cos(y) + p[1] * Math.sin(y), Z = -px * Math.sin(y) + p[1] * Math.cos(y), Y = p[0];
+        var Y2 = Y * Math.cos(x) - Z * Math.sin(x), Z2 = Y * Math.sin(x) + Z * Math.cos(x);
+        var k = P / (P - Z2 * s), sx = vw / 2 + X * s * k, sy = vh / 2 + (hy + Y2 * s - vh / 2) * k;
+        b[0] = Math.min(b[0], sx); b[1] = Math.min(b[1], sy); b[2] = Math.max(b[2], sx); b[3] = Math.max(b[3], sy);
+      });
+    });
+    return b;
+  }
+  function layout() {
+    vw = root.clientWidth; vh = root.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var top = 14, bottom = vh - bar.offsetHeight - 6, ah = bottom - top;
+    var nw = Math.floor(Math.min(vw * .92, ah / 1.25, 440));
+    var changed = nw !== W; W = nw; H = Math.round(W * 1.25);
+    card.style.width = W + 'px'; card.style.height = H + 'px'; card.style.left = (vw - W) / 2 + 'px';
+    var lo = .2, hi = 1, hy = vh / 2, i, j, b;                     // 이분 탐색 (±14도 기울임 여유 포함)
+    for (i = 0; i < 14; i++) {
+      var s = (lo + hi) / 2;
+      for (j = 0; j < 4; j++) { b = bounds(s, hy, 24, 0, OPEN); hy += (top + bottom) / 2 - (b[1] + b[3]) / 2; }
+      var b2 = bounds(s, hy, 24, 14, OPEN);
+      if (b[3] - b[1] <= ah && b2[0] >= 4 && b2[2] <= vw - 4) lo = s; else hi = s;
+    }
+    for (j = 0; j < 4; j++) { b = bounds(lo, hy, 24, 0, OPEN); hy += (top + bottom) / 2 - (b[1] + b[3]) / 2; }
+    wide = { x: 0, y: hy, s: lo, rx: 24 };
+    read = { x: 0, y: top + Math.max(0, (ah - H) / 2), s: 1, rx: 0 };
+    var r = cfg.rect;
+    from = r && r.width ? { x: r.left + r.width / 2 - vw / 2, y: r.top, s: r.width / W, rx: 0 } : { x: 0, y: (vh - H * .8) / 2, s: .8, rx: 0 };
+    fx.width = vw * dpr; fx.height = vh * dpr;
+    if (changed) { paint(); fitText(); }
+  }
+  function fitText() { var f = Math.max(15, Math.min(19, W * .054)); letter.style.fontSize = f + 'px'; while (f > 14 && letter.scrollHeight > letter.clientHeight) { f -= .5; letter.style.fontSize = f + 'px'; } }
+
+  /* ---------- 입자: 매화 꽃잎 + 눈 ---------- */
+  function seed() { parts = []; for (var i = 0; i < 26; i++) parts.push({ x: Math.random(), y: -Math.random() * .9, z: .45 + Math.random() * .75, p: Math.random() * 6.28, r: Math.random() * 6.28, snow: i % 3 === 0 }); }
+  function drawFx(dt, t, a) {
+    var g = fx.getContext('2d'), live = false; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, vw, vh);
+    parts.forEach(function (p) {
+      p.y += dt * .000085 * p.z; p.r += dt * .0011;
+      if (p.y > 1.05) { if (t < 16000) { p.y = -.05; p.x = Math.random(); } else return; }
+      live = true;
+      var x = (p.x + Math.sin(t * .0009 + p.p) * .035) * vw + tilt.x * p.z * 1.6, y = p.y * vh, s = p.z * 7;
+      g.globalAlpha = a * (p.snow ? .85 : .9); g.save(); g.translate(x, y); g.beginPath();
+      if (p.snow) { g.fillStyle = '#fffdf7'; g.arc(0, 0, s * .42, 0, 6.2832); }
+      else { g.rotate(p.r); g.scale(1, .35 + .65 * Math.abs(Math.cos(p.r * 1.3))); g.fillStyle = p.z > .85 ? '#ffd9d2' : '#f7b8ae'; g.moveTo(0, -s); g.bezierCurveTo(s, -s * .7, s * .8, s * .6, 0, s); g.bezierCurveTo(-s * .8, s * .6, -s, -s * .7, 0, -s); }
+      g.fill(); g.restore();
+    });
+    return live;
+  }
+
+  /* ---------- 단일 렌더 루프: 모든 transform은 여기서만 쓴다 ---------- */
+  function frame(now) {
+    raf = 0; var dt = Math.min(now - last, 50), t = still ? 1e6 : now - t0; last = now;
+    reading += (readTo - reading) * (still ? 1 : 1 - Math.pow(.992, dt)); if (Math.abs(readTo - reading) < .002) reading = readTo;
+    var idle = opened && !tilt.down && !still, f = still ? 0 : 1 - Math.pow(.99, dt), k = 1 - reading;
+    var gx = tilt.tx + (idle && !tilt.tx ? Math.sin(t * .0007) * 3 : 0), gy = tilt.ty + (idle && !tilt.ty ? Math.cos(t * .0009) * 1.5 : 0);
+    tilt.x += (gx - tilt.x) * f; tilt.y += (gy - tilt.y) * f;
+
+    var m = ease(seg(t, 650, 2700)), o = seg(t, 1250, 3300), lift = Math.sin(Math.PI * seg(t, 500, 1700));
+    var ang = OPEN * ease(o) + Math.sin(Math.PI * seg(t, 3000, 3700)) * 5 * (1 - seg(t, 3000, 3700));
+    ang = mix(ang, 168, reading);
+    var A = { x: mix(from.x, wide.x, m), y: mix(from.y, wide.y, m), s: mix(from.s, wide.s, m), rx: mix(0, wide.rx, m) };
+    var R = ease(reading);
+    setT(card, 'translate3d(' + mix(A.x, 0, R).toFixed(2) + 'px,' + (mix(A.y, read.y, R) - lift * 14).toFixed(2) + 'px,0) scale3d(' + [0, 0, 0].map(function () { return (mix(A.s, read.s, R) * (1 + lift * .03)).toFixed(4); }).join(',') + ') rotateX(' +
+      (mix(A.rx, 0, R) + tilt.y * k).toFixed(2) + 'deg) rotateY(' + (tilt.x * k + lift * -7).toFixed(2) + 'deg)');
+    setT(cover, 'rotateX(' + ang.toFixed(2) + 'deg)');
+    layers.forEach(function (l, i) {                               // 한 겹씩 일어선다
+      if (!i) return;
+      var q = seg(t, 2150 + i * 105, 3050 + i * 105), b = back(q);
+      setT(l.e, 'translate3d(0,0,' + (.6 * i + l.z * W * Math.max(0, b)).toFixed(2) + 'px) rotateX(' + (-88 * (1 - b)).toFixed(2) + 'deg)');
+      l.e.style.visibility = q > 0 ? 'visible' : 'hidden';
+    });
+    shade.style.opacity = (.55 * (1 - ease(o))).toFixed(3);
+    bg.style.opacity = ease(seg(t, 500, 2200)).toFixed(3);
+    var burst = Math.sin(Math.PI * seg(t, 1300, 4200));
+    glow.style.opacity = (Math.max(burst, .5 * seg(t, 2700, 4200)) * (1 - reading * .5)).toFixed(3);
+    var live = !still && drawFx(dt, t, seg(t, 1800, 2800));
+    if (!opened && t > 4300) {
+      opened = true; unlockUntil = now + 20000; root.classList.add('is-open');
+      if (document.activeElement === document.body || !document.activeElement || prevFocus) readBtn.focus({ preventScroll: true });
+      if (cfg.onOpened) cfg.onOpened();
+    }
+    // 20초 뒤 조작이 없으면 루프를 쉰다(배터리)
+    var moving = Math.abs(gx - tilt.x) + Math.abs(gy - tilt.y) > .02 && (tilt.down || tilt.tx || tilt.ty);
+    if (!still && (!opened || live || moving || reading !== readTo || now < unlockUntil)) kick();
+  }
+  function kick() { if (!raf && !document.hidden) { if (performance.now() - last > 200) last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
+
+  function open(o) {
+    if (!supported()) return false;
+    if (!root) build();
+    cfg = o; W = 0; opened = false; reading = readTo = 0; tilt.x = tilt.y = tilt.tx = tilt.ty = 0; tilt.down = false;
+    still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    prevFocus = document.activeElement; root.classList.remove('is-open'); root.hidden = false; label();
+    letter.textContent = '';                                        // textContent만 사용 → 링크로 들어온 문구의 HTML 주입 차단
+    el('b', '', letter).textContent = (o.to || '') ; el('p', '', letter).textContent = o.msg || ''; el('i', '', letter).textContent = o.from || '';
+    if (still) cfg.snapshot = null;
+    layout(); seed(); t0 = last = performance.now(); frame(t0);
+    return true;
+  }
+  function close() { if (!root) return; cancelAnimationFrame(raf); raf = 0; root.hidden = true; cfg = null; if (prevFocus && prevFocus.focus) prevFocus.focus(); }
+  return { open: open, close: close };
+})();
+
+/* ===== 링크 인코딩: 한글 안전 + 더 짧게 + 기존 #c- 링크 호환 ===== */
+var LinkCodec = (function () {
+  function b64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function un64(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var s = atob(t), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function utf16(s) { var a = new Uint8Array(s.length * 2); for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); a[i * 2] = c >> 8; a[i * 2 + 1] = c & 255; } return a; }
+  function un16(a) { if (a.length % 2) throw 0; var s = ''; for (var i = 0; i < a.length; i += 2) s += String.fromCharCode(a[i] << 8 | a[i + 1]); return s; }
+  function enc(o) {                                    // o = {to, msg, from}
+    var s = [o.to, o.msg, o.from].map(function (v) { return String(v || '').normalize('NFC').replace(/\u0000/g, ''); }).join('\u0000');
+    var a = b64(utf8(s)), b = b64(utf16(s));
+    return '#k' + (b.length < a.length ? '2' + b : '1' + a) + 'z';   // 끝을 영문자로: -나 _로 끝나 링크가 잘리는 일 방지
+  }
+  function dec(hash) {
+    try {
+      var h = decodeURIComponent(hash || '').trim(), s, p;
+      if (/^#k[12]/.test(h)) {
+        if (h.slice(-1) !== 'z') return null;           // 잘린 링크 감지
+        h = h.slice(0, -1);
+        var body = un64(h.slice(3)); s = h[2] === '2' ? un16(body) : new TextDecoder('utf-8', { fatal: true }).decode(body);
+        p = s.split('\u0000'); if (p.length !== 3) return null;
+        return { to: p[0], msg: p[1], from: p[2] };
+      }
+      if (/^#c-/.test(h)) {                            // 이미 보낸 옛 링크
+        var old = h.slice(3).replace(/-0/g, '+').replace(/-1/g, '/').replace(/[^A-Za-z0-9+\/]/g, '');
+        return JSON.parse(new TextDecoder().decode(un64(old)));
+      }
+    } catch (e) {}
+    return null;
+  }
+  return { enc: enc, dec: dec };
+})();
+</script>
+<script>
+(function(){
+  var C = {"head":"새해 연하장이 도착했습니다","end":"연하장이 완성되었습니다","paper":"#fffaf0","sun":[0.66,0.315],"glow":"rgba(255,170,90,.5)","feather":0,"bits":["#fffdf6","#f6b9a2","#dc6a52"],"card":["충교협 강사님들께","올 한 해 정말 고생 많으셨습니다.\n수업 준비하랴 현장 다니랴 바쁘셨을 텐데, 함께해 주셔서 든든하고 고마웠습니다.\n새해에는 몸도 마음도 건강하시고, 웃으며 수업하는 날이 더 많으시길 바랍니다.\n새해 복 많이 받으세요!","그리니 김영훈 드림"],"beat":0.36,"scale":[293.7,329.6,392,440,493.9,587.3,659.3],"mel":[[0,null,2,3,null,2],[3,null,4,5,null,null],[4,3,2,3,null,1],[2,null,1,0,null,null],[5,null,4,3,null,4],[2,null,3,1,null,null],[2,3,4,3,2,1],[0,null,null,0,null,null]],"kinds":[["감사 인사","지난 한 해 보내 주신 믿음과 도움에 깊이 감사드립니다.\n새해 복 많이 받으시고, 늘 건강하시기를 바랍니다."],["동료 강사","한 해 동안 교실 안팎에서 함께 애써 주셔서 고맙습니다.\n새해에도 같이 배우고 같이 웃으면 좋겠습니다. 복 많이 받으세요."],["학교·기관","한 해 동안 아이들과 만날 자리를 마련해 주셔서 감사합니다.\n새해에도 알찬 수업으로 찾아뵙겠습니다. 새해 복 많이 받으십시오."]]};
+  var IMG = "./cover.jpg";
+
+  var $ = function(i){ return document.getElementById(i); };
+  var cv = $('cv'), g = cv.getContext('2d');
+  var calm = false;
+  try { calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch(e){}
+
+  var isHttp = /^https?:$/i.test(location.protocol);
+  if (!isHttp) { $('filetip').hidden = false; }
+  $('lpic').src = IMG;
+
+  /* 링크 읽기 (새 #k1/#k2…z + 옛 #c- 호환) */
+  var card = C.card.slice();
+  function readHash(){
+    var d = window.LinkCodec ? LinkCodec.dec(location.hash) : null;
+    if (d) {
+      if (Array.isArray(d)) card = [String(d[0]||''), String(d[1]||C.kinds[0][1]), String(d[2]||'')];
+      else card = [String(d.to||''), String(d.msg||C.kinds[0][1]), String(d.from||'')];
+    }
+    $('h').textContent = card[0] ? card[0] + ' 연하장이 도착했습니다' : C.head;
+  }
+
+  /* 퍼즐 상태 + 스냅 링 펄스 (제미나이 제안) */
+  var img = new Image();
+  var W=0, H=0, D=1, bx=0, by=0, bw=0, bh=0, cols=3, rows=4;
+  var P=[], drag=null, done=false, finished=false, t0=0, parts=[], rings=[], raf=0, pic=null, ready=false;
+  var GR = {12:[3,4], 20:[4,5], 30:[5,6]};
+  var lastInnerW = window.innerWidth;
+
+  function edge(p,x0,y0,x1,y1,s){
+    if (!s) { p.lineTo(x1,y1); return; }
+    var dx=x1-x0, dy=y1-y0, nx=dy*s, ny=-dx*s;
+    function q(a,b){ return [x0+dx*a+nx*b, y0+dy*a+ny*b]; }
+    var p1=q(.2,.03), p2=q(.46,-.05), p3=q(.4,.07);
+    var p4=q(.35,.14), p5=q(.31,.25), p6=q(.5,.25);
+    var p7=q(.69,.25), p8=q(.65,.14), p9=q(.6,.07);
+    var p10=q(.54,-.05), p11=q(.8,.03);
+    p.bezierCurveTo(p1[0],p1[1],p2[0],p2[1],p3[0],p3[1]);
+    p.bezierCurveTo(p4[0],p4[1],p5[0],p5[1],p6[0],p6[1]);
+    p.bezierCurveTo(p7[0],p7[1],p8[0],p8[1],p9[0],p9[1]);
+    p.bezierCurveTo(p10[0],p10[1],p11[0],p11[1],x1,y1);
+  }
+
+  function build(n){
+    if (!ready) return;
+    if (window.Card3D) Card3D.close();
+    cv.style.visibility = '';
+    finished = false; done = false; drag = null; parts = []; rings = [];
+    cols = GR[n][0]; rows = GR[n][1];
+    P = [];
+    document.body.classList.remove('done');
+    var hz=[], vt=[];
+    function r(){ return Math.random() < .5 ? 1 : -1; }
+    for (var y=0; y<rows; y++) for (var x=0; x<cols; x++) {
+      hz.push(y ? r() : 0);
+      vt.push(x ? r() : 0);
+    }
+    for (var y2=0; y2<rows; y2++) for (var x2=0; x2<cols; x2++) {
+      var i = y2*cols + x2;
+      P.push({c:x2, r:y2, e:[hz[i], x2<cols-1 ? -vt[i+1] : 0, y2<rows-1 ? -hz[i+cols] : 0, vt[i]], ok:false, u:0, v:0});
+    }
+    P.sort(function(){ return Math.random()-.5; });
+    size(); scatter(); shape(); ui(); draw();
+  }
+
+  function scatter(){
+    var land = W > bw*2.1, cw = bw/cols, ch = bh/rows, n = P.length;
+    for (var i=0; i<P.length; i++) {
+      var p = P[i], x, y;
+      if (land) {
+        var L = i%2, k = i>>1, m = Math.ceil(n/2);
+        var cc = Math.max(1, Math.min(Math.floor(((W-bw)/2-10)/(cw*.95)), n>12?3:2));
+        var rr = Math.ceil(m/cc), sw = (W-bw)/2;
+        x = (L ? bx+bw : 0) + sw*((k%cc)+.5)/cc;
+        y = H*(Math.floor(k/cc)+.55)/(rr+.1);
+      } else {
+        var cc2 = n>12 ? 6 : 5, rr2 = Math.ceil(n/cc2);
+        var top = by + bh - ch*.08, bot = H - ch*.5;
+        if (bot < top + 10) bot = top + 10;
+        x = cw*.45 + (W - cw*.9)*((i%cc2) + .5*(Math.floor(i/cc2)%2) + .1)/(cc2-.4);
+        y = top + (bot-top)*(rr2>1 ? Math.floor(i/cc2)/(rr2-1) : .5);
+      }
+      p.u = (x + (Math.random()-.5)*cw*.12)/W;
+      p.v = (y + (Math.random()-.5)*ch*.12)/H;
+    }
+  }
+
+  function shape(){
+    if (!pic || !bw || !bh) return;
+    var cw = bw/cols, ch = bh/rows, m = Math.max(cw,ch)*.3;
+    for (var i=0; i<P.length; i++) {
+      var p = P[i];
+      var s = new Path2D();
+      s.moveTo(-cw/2,-ch/2);
+      edge(s,-cw/2,-ch/2,cw/2,-ch/2,p.e[0]);
+      edge(s,cw/2,-ch/2,cw/2,ch/2,p.e[1]);
+      edge(s,cw/2,ch/2,-cw/2,ch/2,p.e[2]);
+      edge(s,-cw/2,ch/2,-cw/2,-ch/2,p.e[3]);
+      s.closePath();
+      p.s = s;
+      var c = document.createElement('canvas');
+      var w = cw+2*m, h = ch+2*m;
+      c.width = Math.max(1, Math.round(w*D));
+      c.height = Math.max(1, Math.round(h*D));
+      var q = c.getContext('2d');
+      q.scale(D,D); q.translate(w/2,h/2);
+      q.save(); q.clip(s);
+      q.drawImage(pic, -cw*(p.c+.5), -ch*(p.r+.5), bw, bh);
+      q.lineWidth=3; q.strokeStyle='rgba(255,255,255,.42)'; q.translate(.8,.8); q.stroke(s);
+      q.restore();
+      q.lineWidth=.8; q.strokeStyle='rgba(0,0,0,.33)'; q.stroke(s);
+      p.k = c; p.w = w; p.h = h;
+    }
+  }
+
+  function home(p){ return [bx + bw*(p.c+.5)/cols, by + bh*(p.r+.5)/rows]; }
+  function pos(p){ return p.ok ? home(p) : [p.u*W, p.v*H]; }
+
+  function size(){
+    if (!ready) return;
+    var r = $('stage').getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    W = r.width; H = r.height;
+    D = Math.min(window.devicePixelRatio || 1, 2.5);
+    cv.width = Math.round(W*D); cv.height = Math.round(H*D);
+    var wide = W > H*1.25;
+    var mh = (done || wide) ? H*.94 : H*.68;
+    bw = Math.min(W*.9, mh*.8);
+    bh = bw/.8;
+    bx = (W - bw)/2;
+    by = (done || wide) ? (H - bh)/2 : 6;
+    pic = document.createElement('canvas');
+    pic.width = Math.max(1, Math.round(bw*D));
+    pic.height = Math.max(1, Math.round(bh*D));
+    pic.getContext('2d').drawImage(img, 0, 0, pic.width, pic.height);
+    if (P.length) { shape(); draw(); }
+  }
+
+  function spawnRing(x, y){
+    if (calm) return;
+    rings.push({x:x, y:y, t:(window.performance&&performance.now?performance.now():Date.now())});
+    kickDraw();
+  }
+  function kickDraw(){
+    if (raf) return;
+    raf = requestAnimationFrame(function step(){
+      raf = 0;
+      draw();
+      if (rings.length || (done && !calm && !finished)) kickDraw();
+    });
+  }
+
+  function draw(){
+    if (!pic || !W || !H) return;
+    g.setTransform(D,0,0,D,0,0);
+    g.clearRect(0,0,W,H);
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    g.save();
+    g.shadowColor='rgba(0,0,0,.45)'; g.shadowBlur=20; g.shadowOffsetY=8;
+    g.fillStyle=C.paper; g.fillRect(bx-7,by-7,bw+14,bh+14);
+    g.restore();
+
+    if (done) {
+      g.drawImage(pic,bx,by,bw,bh);
+      return;
+    }
+
+    g.globalAlpha=.2; g.drawImage(pic,bx,by,bw,bh); g.globalAlpha=1;
+
+    // 남은 조각 2개 이하일 때 빈 자리 금빛 점선 강조 (제미나이 제안)
+    var rem = P.filter(function(x){ return !x.ok; });
+    if (rem.length > 0 && rem.length <= 2) {
+      var cw = bw/cols, ch = bh/rows;
+      g.save();
+      g.setLineDash([6,4]);
+      g.lineWidth = 2.5;
+      g.strokeStyle = 'rgba(240,162,92,' + (.55 + .35*Math.sin(now*.006)) + ')';
+      rem.forEach(function(rp){
+        var hp = home(rp);
+        g.strokeRect(hp[0]-cw/2+2, hp[1]-ch/2+2, cw-4, ch-4);
+      });
+      g.restore();
+      if (!calm) kickDraw();
+    }
+
+    var okList = [], freeList = [];
+    for (var j=0; j<P.length; j++) (P[j].ok ? okList : freeList).push(P[j]);
+    var ordered = okList.concat(freeList);
+    for (var k=0; k<ordered.length; k++) {
+      var p = ordered[k], xy = pos(p), isDrag = drag && drag.p === p;
+      if (!p.ok) {
+        g.shadowColor='rgba(0,0,0,.53)';
+        g.shadowBlur=(isDrag?16:6)*D;
+        g.shadowOffsetY=(isDrag?9:3)*D;
+      }
+      var z = isDrag ? 1.06 : 1;
+      g.drawImage(p.k, xy[0]-p.w*z/2, xy[1]-p.h*z/2, p.w*z, p.h*z);
+      g.shadowColor='rgba(0,0,0,0)';
+    }
+
+    // 스냅 금빛 링 파동
+    var keep = [];
+    for (var m=0; m<rings.length; m++) {
+      var rg = rings[m], u = (now - rg.t)/380;
+      if (u >= 1) continue;
+      keep.push(rg);
+      var rad = 18 + 30*u;
+      g.save();
+      g.strokeStyle = 'rgba(240,162,92,' + (0.9*(1-u)).toFixed(3) + ')';
+      g.lineWidth = 3.5*(1-u*0.6);
+      g.beginPath(); g.arc(rg.x, rg.y, rad, 0, 6.2832); g.stroke();
+      g.restore();
+    }
+    rings = keep;
+  }
+
+  function put(p){
+    p.ok = true;
+    var okCount = 0; for (var i=0; i<P.length; i++) if (P[i].ok) okCount++;
+    var left = P.length - okCount;
+    // 오음계 상승 스냅음 + 금빛 링
+    pluck(C.scale[(okCount - 1) % C.scale.length], .22, 0);
+    var hp = home(p); spawnRing(hp[0], hp[1]);
+    $('live').textContent = left ? (left + '조각 남았습니다') : '퍼즐을 완성했습니다';
+    draw(); ui();
+    if (!left) finish();
+  }
+
+  function playOpenChime(){
+    // 제미나이 제안: 3D 오픈 타임라인과 맞물리는 맑은 오음계 종소리 시퀀스
+    var seq = [
+      [392.0, .24, 0.00], [493.9, .22, 0.00], [587.3, .22, 0.00], // 0.00s G4+B4+D5
+      [293.7, .18, 0.35], [329.6, .19, 0.50], [392.0, .20, 0.65], // 상승 D4·E4·G4
+      [440.0, .22, 0.85],                                         // 카드 부상 A4
+      [493.9, .22, 1.35], [587.3, .24, 1.55], [659.3, .25, 1.75], // 표지 플립 B4·D5·E5
+      [293.7, .16, 2.20], [392.0, .17, 2.20], [587.3, .17, 2.20]  // 팝업 여운 화음
+    ];
+    seq.forEach(function(n){ pluck(n[0], n[1], n[2]); });
+  }
+
+  function finish(){
+    if (finished) return;
+    finished = true;
+    for (var i=0; i<P.length; i++) P[i].ok = true;
+    drag = null;
+    // size() 바꾸기 전 현재 완성 퍼즐 화면 좌표 측정 (이 자리에서 그대로 3D로 떠오름!)
+    var q = cv.getBoundingClientRect();
+    var rect = { left: q.left + bx, top: q.top + by, width: bw, height: bh };
+    done = true;
+    draw(); ui();
+    playOpenChime();
+
+    var ok3d = window.Card3D && Card3D.open({
+      img: img,
+      rect: rect,
+      snapshot: cv,
+      to: card[0], msg: card[1], from: card[2],
+      onSend: function(){ openMake(); },
+      onRestart: function(){
+        Card3D.close();
+        cv.style.visibility = '';
+        build(P.length || 12);
+      }
+    });
+    if (ok3d) {
+      cv.style.visibility = 'hidden';
+      document.body.classList.add('done');
+    } else {
+      document.body.classList.add('done');
+      letter(card);
+    }
+  }
+
+  function ui(){
+    var k = 0; for (var i=0; i<P.length; i++) if (P[i].ok) k++;
+    var pct = P.length ? Math.round((k / P.length) * 100) : 0;
+    $('prog-fill').style.width = (done ? 100 : pct) + '%';
+    $('stat').textContent = done ? C.end : (P.length + '조각 중 ' + k + '조각을 맞췄습니다');
+    document.querySelectorAll('.play').forEach(function(e){ e.hidden = done; });
+    document.querySelectorAll('.end').forEach(function(e){ e.hidden = !done; });
+    document.querySelectorAll('[data-n]').forEach(function(e){ e.setAttribute('aria-pressed', +e.dataset.n === P.length); });
+    $('sub').textContent = done ? '카드를 좌우로 살짝 기울여 보세요!' : '조각을 끌어 맞추면 3D 연하장이 펼쳐집니다.';
+  }
+
+  function atXY(clientX, clientY){
+    var r = cv.getBoundingClientRect();
+    return [clientX - r.left, clientY - r.top];
+  }
+
+  function snapTol(isMouse){
+    var cell = Math.min(bw/cols, bh/rows);
+    return Math.max(isMouse ? 16 : 26, Math.min(cell * 0.38, 42));
+  }
+
+  function findHit(x, y){
+    var hit = null;
+    for (var i=P.length-1; i>=0 && !hit; i--) {
+      var p = P[i]; if (p.ok || !p.s) continue;
+      var ab = pos(p);
+      g.setTransform(1,0,0,1,0,0);
+      if (g.isPointInPath(p.s, x-ab[0], y-ab[1])) hit = p;
+    }
+    if (hit) return hit;
+    // 손가락이 살짝 빗나가도 가까운 조각을 잡기 (클로드 제안)
+    var best = null, min = 26, cw = bw/cols, ch = bh/rows;
+    for (var j=P.length-1; j>=0; j--) {
+      var q = P[j]; if (q.ok) continue;
+      var ab2 = pos(q);
+      var d = Math.hypot(ab2[0]-x, ab2[1]-y) - Math.min(cw, ch)/2;
+      if (d < min) { min = d; best = q; }
+    }
+    return best;
+  }
+
+  function startDrag(x, y, id, isMouse){
+    if (done || drag || !P.length) return;
+    var hit = findHit(x, y);
+    if (!hit) return;
+    P.splice(P.indexOf(hit), 1); P.push(hit);
+    var ab2 = pos(hit);
+    drag = {p:hit, dx:ab2[0]-x, dy:ab2[1]-y, id:id, isMouse:!!isMouse};
+    try { if (cv.setPointerCapture && id != null && typeof id === 'number') cv.setPointerCapture(id); } catch(e){}
+    ac(); draw();
+  }
+  function moveDrag(x, y, id){
+    if (!drag || drag.id !== id) return;
+    drag.p.u = Math.min(1, Math.max(0, (x+drag.dx)/W));
+    drag.p.v = Math.min(1, Math.max(0, (y+drag.dy)/H));
+    draw();
+  }
+  function endDrag(id){
+    if (!drag || drag.id !== id) return;
+    var p = drag.p, tol = snapTol(drag.isMouse);
+    drag = null;
+    var xy = pos(p), ab = home(p);
+    if (Math.hypot(xy[0]-ab[0], xy[1]-ab[1]) < tol) put(p);
+    else draw();
+  }
+
+  if (window.PointerEvent) {
+    cv.addEventListener('pointerdown', function(e){ var xy = atXY(e.clientX, e.clientY); startDrag(xy[0], xy[1], e.pointerId, e.pointerType === 'mouse'); });
+    cv.addEventListener('pointermove', function(e){ var xy = atXY(e.clientX, e.clientY); moveDrag(xy[0], xy[1], e.pointerId); });
+    cv.addEventListener('pointerup', function(e){ endDrag(e.pointerId); });
+    cv.addEventListener('pointercancel', function(e){ endDrag(e.pointerId); });
+  } else {
+    cv.addEventListener('touchstart', function(e){ if (e.touches[0]) { e.preventDefault(); var t=e.touches[0], xy=atXY(t.clientX,t.clientY); startDrag(xy[0],xy[1],'t',false); } }, {passive:false});
+    cv.addEventListener('touchmove', function(e){ if (e.touches[0]) { e.preventDefault(); var t=e.touches[0], xy=atXY(t.clientX,t.clientY); moveDrag(xy[0],xy[1],'t'); } }, {passive:false});
+    cv.addEventListener('touchend', function(){ endDrag('t'); });
+    cv.addEventListener('touchcancel', function(){ endDrag('t'); });
+  }
+
+  /* 소리: 오음계 가락 */
+  var A=null, on=false, tm=0, bar=0;
+  function ac(){
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!A) A = new Ctx();
+      if (A.state === 'suspended' && A.resume) {
+        var pr = A.resume();
+        if (pr && pr.catch) pr.catch(function(){});
+      }
+    } catch(e){}
+  }
+  function pluck(f, v, w){
+    if (w == null) w = 0;
+    if (!A || (A.state !== 'running' && w === 0 && !on)) return;
+    try {
+      var t = A.currentTime + w;
+      var o = A.createOscillator(), o2 = A.createOscillator();
+      var q = A.createGain(), l = A.createBiquadFilter(), m = A.createGain();
+      o.type='triangle'; o2.type='sawtooth';
+      o.frequency.setValueAtTime(f*1.015,t);
+      o.frequency.exponentialRampToValueAtTime(f,t+.06);
+      o2.frequency.value=f;
+      l.type='lowpass'; l.frequency.setValueAtTime(f*6,t);
+      l.frequency.exponentialRampToValueAtTime(f*1.2,t+.5);
+      q.gain.setValueAtTime(0,t); q.gain.linearRampToValueAtTime(v*.5,t+.006);
+      q.gain.exponentialRampToValueAtTime(.0004,t+1.5);
+      m.gain.value=.25;
+      o.connect(l); o2.connect(m).connect(l); l.connect(q).connect(A.destination);
+      o.start(t); o2.start(t); o.stop(t+1.6); o2.stop(t+1.6);
+    } catch(e){}
+  }
+  function loop(){
+    if (!on) return;
+    var b = C.beat, mel = C.mel[bar++ % C.mel.length];
+    mel.forEach(function(n,i){ if (n != null) pluck(C.scale[n], .20, .05 + i*b); });
+    pluck(C.scale[0]/2, .18, .05);
+    pluck(C.scale[3]/2, .12, .05 + 3*b);
+    tm = setTimeout(loop, 6*b*1000);
+  }
+  $('mus').onclick = function(){
+    on = !on; ac(); clearTimeout(tm);
+    if (on) loop();
+    $('mus').textContent = on ? '음악 끄기' : '음악 켜기';
+    $('mus').setAttribute('aria-pressed', String(on));
+  };
+  document.addEventListener('visibilitychange', function(){
+    if (!A) return;
+    try {
+      if (document.hidden && A.suspend) A.suspend();
+      else if (!document.hidden && on && A.resume) A.resume();
+    } catch(e){}
+  });
+
+  /* 폴백 2D 편지 & 카드 보내기 */
+  var ret = null;
+  function letter(a){
+    ret = document.activeElement;
+    $('lt').textContent = a[0]; $('lt').hidden = !a[0];
+    $('lm').textContent = a[1];
+    $('lf').textContent = a[2]; $('lf').hidden = !a[2];
+    $('veil').hidden = false;
+    try { $('lclose').focus(); } catch(e){}
+  }
+  function shut(){
+    $('veil').hidden = true;
+    try { if (ret && ret.focus) ret.focus(); } catch(e){}
+  }
+  $('read').onclick = function(){ letter(card); };
+  $('lclose').onclick = shut;
+  $('veil').onclick = function(e){ if (e.target === $('veil')) shut(); };
+  window.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (!$('veil').hidden) shut();
+    else if (!$('make').hidden) $('make').hidden = true;
+  });
+
+  function form(){
+    return [$('fto').value.trim(), $('fmsg').value.trim() || C.kinds[0][1], $('ffrom').value.trim()];
+  }
+  function mark(){
+    Array.prototype.forEach.call($('kinds').children, function(b,i){
+      b.setAttribute('aria-pressed', String($('fmsg').value === C.kinds[i][1]));
+    });
+  }
+  function link(){
+    if (isHttp && window.LinkCodec) {
+      var a = form();
+      var base = location.href.split('#')[0];
+      $('flink').value = base + LinkCodec.enc({ to: a[0], msg: a[1], from: a[2] });
+      $('linknote').textContent = '이름과 문구가 링크 주소 안에 담깁니다. 링크를 가진 사람은 누구나 볼 수 있으니 개인정보는 적지 마세요.';
+      $('copy').disabled = false;
+      $('copy2').disabled = false;
+    } else {
+      $('flink').value = '(웹 주소로 올리면 나만의 카드 링크가 자동으로 만들어집니다)';
+      $('linknote').textContent = '현재 파일로 직접 열려 있어 공유 링크를 만들 수 없습니다. 웹 링크로 올려 공유하세요.';
+      $('copy').disabled = true;
+      $('copy2').disabled = true;
+    }
+    mark();
+  }
+  $('kinds').innerHTML = C.kinds.map(function(k){ return '<button type="button">' + k[0] + '</button>'; }).join('');
+  Array.prototype.forEach.call($('kinds').children, function(b,i){
+    b.onclick = function(){ $('fmsg').value = C.kinds[i][1]; link(); };
+  });
+  $('fmsg').value = C.kinds[0][1];
+  ['fto','fmsg','ffrom'].forEach(function(id){
+    $(id).addEventListener('input', function(){ link(); $('say').textContent=''; });
+  });
+  function openMake(){
+    $('veil').hidden = true; link(); $('say').textContent = '';
+    $('make').hidden = false; $('make').scrollTop = 0;
+  }
+  $('send').onclick = $('lsend').onclick = openMake;
+  $('back').onclick = function(){ $('make').hidden = true; };
+  $('prev').onclick = function(){ letter(form()); };
+
+  function shareOrCopy(text, tryShareUrl){
+    function fallbackCopy(){
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.readOnly = true;
+        ta.style.cssText = 'position:fixed;top:0;opacity:0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch(e){}
+      if (ok) $('say').textContent = '복사했습니다. 카카오톡이나 문자에 붙여 넣어 보내세요.';
+      else {
+        $('say').textContent = '자동 복사가 막혀 있습니다. 위 링크를 길게 눌러 복사해 주세요.';
+        try { window.prompt('아래 링크를 길게 눌러 복사하세요', text); } catch(e){}
+      }
+    }
+    function doCopy(){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){
+          $('say').textContent = '복사했습니다. 카카오톡이나 문자에 붙여 넣어 보내세요.';
+        }, fallbackCopy);
+      } else fallbackCopy();
+    }
+    if (tryShareUrl && navigator.share) {
+      navigator.share({ title: '새해 연하장이 도착했어요', url: tryShareUrl }).then(function(){
+        $('say').textContent = '공유 창을 열었습니다.';
+      }, function(err){
+        if (err && err.name === 'AbortError') return;
+        doCopy();
+      });
+    } else doCopy();
+  }
+  $('copy').onclick = function(){ shareOrCopy($('flink').value, $('flink').value); };
+  $('copy2').onclick = function(){
+    var a = form();
+    shareOrCopy((a[0] ? a[0]+' ' : '') + '새해 연하장을 보내드립니다. 퍼즐을 맞추면 3D 연하장이 펼쳐집니다.\n' + $('flink').value + (a[2] ? '\n' + a[2] : ''), null);
+  };
+  document.querySelector('#make form').onsubmit = function(e){ e.preventDefault(); };
+
+  document.querySelectorAll('[data-n]').forEach(function(b){
+    b.onclick = function(){ build(+b.dataset.n); };
+  });
+  $('hint').onclick = function(){
+    ac();
+    for (var i=0; i<P.length; i++) if (!P[i].ok) { put(P[i]); break; }
+  };
+  $('skip').onclick = function(){ ac(); finish(); };
+  $('again').onclick = function(){ build(P.length || 12); };
+
+  // 모바일 키보드 올라올 때 퍼즐 리사이즈 무시 (클로드 제안)
+  function onSafeResize(){
+    var a = document.activeElement;
+    var typing = a && /INPUT|TEXTAREA/.test(a.tagName);
+    if (typing && window.innerWidth === lastInnerW) return;
+    lastInnerW = window.innerWidth;
+    if (!done) size();
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function(){
+      var a = document.activeElement;
+      if (a && /INPUT|TEXTAREA/.test(a.tagName) && a.scrollIntoView) {
+        try { a.scrollIntoView({block:'center'}); } catch(e){}
+      }
+    });
+  }
+
+  window.addEventListener('hashchange', readHash);
+  readHash();
+
+  img.onload = function(){
+    ready = true;
+    size();
+    build(12);
+    if (typeof ResizeObserver !== 'undefined') {
+      try { new ResizeObserver(onSafeResize).observe($('stage')); } catch(e){ window.addEventListener('resize', onSafeResize); }
+    } else {
+      window.addEventListener('resize', onSafeResize);
+    }
+  };
+  img.onerror = function(){
+    $('stat').textContent = '그림을 불러오지 못했습니다. 다른 브라우저로 열어 주세요.';
+  };
+  img.src = IMG;
+})();
+</script>
+</body>
+</html>
