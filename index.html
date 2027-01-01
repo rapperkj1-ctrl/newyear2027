@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>충교협 새해 퍼즐 연하장</title>
 <meta name="description" content="2027년 정미년 새해 인사용 3D 팝업 퍼즐 연하장. 조각을 맞추면 입체 연하장이 펼쳐집니다.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:title" content="새해 연하장이 도착했어요 🌅">
@@ -23,8 +23,7 @@
   --title:'Gowun Batang','Noto Serif KR','AppleMyungjo','Batang',serif;
   --body:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
   --letter:'Gowun Batang','Noto Serif KR','AppleMyungjo','Batang',serif;
-  --dawn:radial-gradient(circle at 60% 35%,#f4b076,#f9d9a4 45%,#e9e6cf);
-  --pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20150%20150%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2320543f%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M10%2058Q26%2030%2042%2058M28%2058Q46%2022%2066%2058M52%2058Q66%2036%2080%2058M20%2068H72%22/%3E%3Cpath%20d%3D%22M108%20134L92%20112M108%20134L100%20106M108%20134V104M108%20134L116%20106M108%20134L124%20112%22/%3E%3C/g%3E%3C/svg%3E");
+  --dawn:#f4b078;
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;margin:0;padding:0}
@@ -33,8 +32,7 @@ body{
   font:17px/1.55 var(--body);overflow:hidden;word-break:keep-all;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
 }
-body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--pat) 0 0/150px}
-body::after{background:var(--dawn);opacity:0;transition:opacity 1.4s}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--dawn);opacity:0;transition:opacity 1.4s}
 body.done::after{opacity:1}
 button{
   font:inherit;min-height:44px;padding:6px 14px;border-radius:8px;
@@ -51,28 +49,46 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 }
 /* 상단 3px 진행 바 (제미나이 제안) */
 #prog-track{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(253,245,226,.14);z-index:20;pointer-events:none}
-#prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#d8452f 0%,#f0a25c 100%);transition:width .35s cubic-bezier(.22,1,.36,1)}
+#prog-fill{height:100%;width:0%;background:#f0a25c;transition:width .35s cubic-bezier(.22,1,.36,1)}
 
-header{text-align:center;padding:12px 16px 4px;flex-shrink:0}
-h1{font:var(--tw) clamp(21px,5.8vw,31px)/1.22 var(--title);margin:0}
-header p{margin:3px 0 0;font-size:15px;opacity:.92}
+header{text-align:center;padding:16px 16px 8px;flex-shrink:0}
+h1{font:var(--tw) clamp(23px,6.4vw,32px)/1.28 var(--title);margin:0;text-wrap:balance}
+h1 span{display:inline-block}
+#stat{margin:5px 0 0;font-size:15px;line-height:1.45}
 #filetip{
-  margin:5px 12px 0;padding:6px 10px;border-radius:8px;
-  background:rgba(255,250,240,.15);font-size:13px;line-height:1.4;text-align:center;
+  margin:6px auto 0;max-width:34em;font-size:13px;line-height:1.4;text-align:center;
 }
 #stage{flex:1;position:relative;min-height:120px;width:100%}
 canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 footer{
   flex-shrink:0;
-  padding:6px 12px calc(12px + env(safe-area-inset-bottom,0px));
-  display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;font-size:15px;
+  padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:center;font-size:15px;
 }
-footer .seg{display:flex}
+.act,.set{display:flex;gap:10px;justify-content:center}
+.seg{display:flex}
 .seg button{border-radius:0;margin-left:-1.5px;padding:6px 11px}
 .seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}
 .seg button:last-child{border-radius:0 8px 8px 0}
-.seg [aria-pressed=true]{background:var(--on);color:var(--bg);border-color:var(--on)}
-#stat{width:100%;text-align:center;margin:0;font-size:14px}
+.set button{border-color:rgba(253,245,226,.42)}
+.set [aria-pressed=true]{background:var(--on);color:var(--bg);border-color:var(--on)}
+@media (max-width:640px){
+  .act,.set{width:100%;max-width:420px}
+  .act button{flex:1;padding:6px 8px}
+  .set{justify-content:space-between}
+  .set button{font-size:14px;padding:6px 10px}
+}
+/* 눕힌 휴대폰: 글과 버튼을 왼쪽에 모으고 퍼즐판에 높이를 모두 준다 */
+@media (orientation:landscape) and (max-height:500px){
+  #app{display:grid;grid-template:1fr auto auto 1fr/minmax(200px,31%) 1fr;grid-template-areas:". s" "h s" "f s" ". s"}
+  header{grid-area:h;padding:4px 8px 8px 16px}
+  h1{font-size:21px}
+  footer{grid-area:f;padding:6px 8px 6px 16px}
+  #stage{grid-area:s}
+  .act,.set{width:100%;flex-wrap:wrap}
+  .act button{flex:1 1 100%}
+  .set button{font-size:14px;padding:6px 9px}
+}
 .main{background:var(--key);border-color:var(--key);color:var(--keyink);font-weight:700}
 body.done footer button:not(.main){background:var(--paper);color:var(--ink);border-color:var(--paper)}
 body.done header,body.done #stat{color:var(--doneink)}
@@ -107,6 +123,7 @@ body.done header,body.done #stat{color:var(--doneink)}
   overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:60;
   -webkit-user-select:text;user-select:text;
 }
+#make .art{display:none}
 #make form{max-width:600px;margin:auto;padding:24px 18px calc(40px + env(safe-area-inset-bottom,0px))}
 h2{font:var(--tw) 28px/1.2 var(--title);margin:0 0 6px}
 label{display:block;font-weight:700;margin:18px 0 6px}
@@ -118,7 +135,14 @@ input,textarea{
 #make .seg{margin-top:14px;display:flex;flex-wrap:nowrap}
 #make .seg button{flex:1}
 #make .seg button[aria-pressed=true]{background:var(--key2);color:#fff;border-color:var(--key2)}
-#make .row{margin-top:14px}
+#make .row{margin-top:16px}
+#make #copy{flex:1 1 100%}
+#make .row button:not(.main){flex:1 1 auto}
+@media (min-width:960px){
+  #make{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #make .art{display:block;position:sticky;top:0;width:100%;height:100vh;height:100dvh;object-fit:cover;object-position:50% 100%}
+  #make form{width:100%;max-width:560px;padding:40px 32px}
+}
 #make small{display:block;font-size:13px;line-height:1.45;margin-top:6px;color:#4a6058}
 #say{min-height:24px;margin:10px 0 0;font-weight:700;font-size:15px;color:var(--key2)}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -129,9 +153,10 @@ input,textarea{
 .k3[hidden]{display:none}
 /* 배경·빛은 3D 바깥 형제로 둔다: opacity가 3D를 평평하게 만들지 않도록 */
 .k3-bg{position:absolute;left:0;top:0;right:0;bottom:0;opacity:0;
-  background:linear-gradient(180deg,#7d2f3a 0%,#c9583f 38%,#f0a35e 72%,#fbdca6 100%)}
-.k3-glow{position:absolute;left:50%;top:36%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;opacity:0;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,226,150,.95) 0%,rgba(255,196,96,.5) 16%,rgba(255,170,90,.18) 34%,rgba(255,170,90,0) 56%)}
+  background:#fbe6bd}
+/* 표지의 해를 둘러싼 색종이 고리가 카드 밖으로 퍼져 나간다 */
+.k3-glow{position:absolute;left:50%;top:32%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle closest-side,#e6704c 0 22%,#ee9160 22.1% 38%,#f4b078 38.1% 56%,#f5c88b 56.1% 76%,#f8d9a3 76.1%)}
 /* perspective는 여기 한 곳. 이 안쪽 요소에는 overflow/opacity/filter/mask/clip-path 금지 */
 .k3-stage{position:absolute;left:0;top:0;right:0;bottom:0;
   -webkit-perspective:1600px;perspective:1600px;-webkit-perspective-origin:50% 50%;perspective-origin:50% 50%}
@@ -149,20 +174,19 @@ input,textarea{
   background:linear-gradient(180deg,#d8cbb2 0,#efe6d3 3%,#fffdf7 13%,#fffdf7 100%);
   border-top:2px solid #e5b86f;box-shadow:inset 0 0 0 1px rgba(214,140,69,.28),0 1px 0 #e6dac0,0 2px 0 #d9c7a4,0 3px 0 #e6dac0,0 4px 0 #c9b58e,0 22px 34px rgba(70,20,10,.38)}
 .k3-letter{position:absolute;left:8%;right:8%;top:9%;bottom:6%;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  color:#3b2a22;font-family:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",AppleMyungjo,Batang,serif;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;outline:none;touch-action:none}
+  color:#3b2a22;font-family:var(--letter);line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;outline:none;touch-action:none}
 .k3.is-read .k3-letter{touch-action:pan-y}
 .k3-letter b{display:block;color:#1c5a48;font-size:1.12em;margin-bottom:.5em}
-.k3-letter p{margin:0;white-space:pre-wrap}
+.k3-letter p{margin:0;text-wrap:pretty;white-space:pre-wrap}
 .k3-letter i{display:block;font-style:normal;text-align:right;color:#a8392b;margin-top:.8em}
 .k3-shade{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:#3a140c;opacity:0}
 .k3-fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .k3-bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;opacity:0;visibility:hidden;transition:opacity .5s;
   padding:10px 16px 16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .k3.is-open .k3-bar{opacity:1;visibility:visible}
-.k3-bar button{min-height:44px;padding:0 16px;border:0;border-radius:22px;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer;background:#fffdf7;color:#1c5a48;box-shadow:0 4px 14px rgba(60,20,10,.22)}
-.k3-bar button.k3-main{background:linear-gradient(135deg,#1c5a48,#144234);color:#fffdf7}
-.k3-bar button:focus-visible{outline:3px solid #fffdf7;outline-offset:3px}
-@media (max-width:340px){.k3-bar button{padding:0 14px;font-size:15px}}
+.k3-bar button{min-height:44px;padding:0 13px;border:0;border-radius:8px;font:400 15px/1.2 var(--body);cursor:pointer;background:#fffdf7;color:#1c5a48}
+.k3-bar button.k3-main{background:#174536;color:#fffdf7;font-weight:700}
+.k3-bar button:focus-visible{outline:3px solid #174536;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -170,26 +194,29 @@ input,textarea{
 <div id="app">
   <header>
     <h1 id="h">새해 연하장이 도착했습니다</h1>
-    <p id="sub">조각을 끌어 맞추면 3D 연하장이 펼쳐집니다.</p>
+    <p id="stat" role="status">그림을 준비하고 있습니다</p>
     <p id="filetip" hidden>퍼즐이 잘 안 움직이면 오른쪽 위 메뉴(⋮)에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.</p>
   </header>
   <div id="stage">
     <canvas id="cv" role="img" aria-label="해 뜨는 산과 호수, 눈 덮인 소나무 아래에서 책을 읽는 붉은 양 선생님과 어린 양 두 마리 퍼즐"></canvas>
   </div>
   <footer>
-    <p id="stat" role="status">그림을 준비하고 있습니다</p>
     <p id="live" aria-live="polite"></p>
-    <div class="seg play" role="group" aria-label="조각 수">
-      <button type="button" data-n="12">12조각</button>
-      <button type="button" data-n="20">20조각</button>
-      <button type="button" data-n="30">30조각</button>
+    <div class="act">
+      <button type="button" id="hint" class="play">한 조각 맞추기</button>
+      <button type="button" id="skip" class="play main">연하장 바로 열기</button>
+      <button type="button" id="read" class="main end" hidden>새해 편지 보기</button>
+      <button type="button" id="send" class="end" hidden>나도 보내기</button>
+      <button type="button" id="again" class="end" hidden>다시 맞추기</button>
     </div>
-    <button type="button" id="hint" class="play">한 조각 맞추기</button>
-    <button type="button" id="skip" class="play main">연하장 바로 열기</button>
-    <button type="button" id="read" class="main end" hidden>새해 편지 보기</button>
-    <button type="button" id="send" class="end" hidden>나도 보내기</button>
-    <button type="button" id="again" class="end" hidden>다시 맞추기</button>
-    <button type="button" id="mus" aria-pressed="false">음악 켜기</button>
+    <div class="set">
+      <div class="seg play" role="group" aria-label="조각 수">
+        <button type="button" data-n="12">12조각</button>
+        <button type="button" data-n="20">20조각</button>
+        <button type="button" data-n="30">30조각</button>
+      </div>
+      <button type="button" id="mus" aria-pressed="false">음악 켜기</button>
+    </div>
   </footer>
 </div>
 
@@ -205,6 +232,7 @@ input,textarea{
 </div>
 
 <section id="make" aria-label="카드 보내기" hidden>
+  <img class="art" src="./cover.jpg" alt="">
   <form>
     <h2>나도 카드 보내기</h2>
     <p style="margin:0;font-size:15px">받는 분과 문구를 적으면 그 내용이 담긴 카드 링크가 만들어집니다.</p>
@@ -316,7 +344,7 @@ var Card3D = (function () {
       else { t0 += performance.now() - last; last = performance.now(); kick(); }
     });
   }
-  function label() { root.classList.toggle('is-read', !!readTo); readBtn.textContent = readTo ? '카드 전체 보기' : '편지 읽기'; }
+  function label() { root.classList.toggle('is-read', !!readTo); readBtn.textContent = readTo ? '카드 보기' : '편지 읽기'; }
 
   /* ---------- 그림 레이어 ---------- */
   function cv(x, y, w, h, parent, cls) {                           // 원본 좌표 영역만큼의 고해상도 캔버스
@@ -470,9 +498,9 @@ var Card3D = (function () {
     });
     shade.style.opacity = (.55 * (1 - ease(o))).toFixed(3);
     bg.style.opacity = ease(seg(t, 500, 2200)).toFixed(3);
-    var burst = Math.sin(Math.PI * seg(t, 1300, 4200));
-    glow.style.opacity = (Math.max(burst, .5 * seg(t, 2700, 4200)) * (1 - reading * .5)).toFixed(3);
-    var live = !still && drawFx(dt, t, seg(t, 1800, 2800));
+    glow.style.opacity = seg(t, 500, 900).toFixed(3);              // 해가 떠오르듯 고리가 커진다
+    setT(glow, 'scale(' + mix(.12, 1, ease(seg(t, 500, 3600))).toFixed(4) + ')');
+    var live = !still && drawFx(dt, t, seg(t, 1800, 2800) * (1 - reading));   // 편지를 읽을 때는 꽃잎을 거둔다
     if (!opened && t > 4300) {
       opened = true; unlockUntil = now + 20000; root.classList.add('is-open');
       if (document.activeElement === document.body || !document.activeElement || prevFocus) readBtn.focus({ preventScroll: true });
@@ -554,7 +582,11 @@ var LinkCodec = (function () {
       if (Array.isArray(d)) card = [String(d[0]||''), String(d[1]||C.kinds[0][1]), String(d[2]||'')];
       else card = [String(d.to||''), String(d.msg||C.kinds[0][1]), String(d.from||'')];
     }
-    $('h').textContent = card[0] ? card[0] + ' 연하장이 도착했습니다' : C.head;
+    var h = $('h'); h.textContent = '';
+    (card[0] ? [card[0], '연하장이 도착했습니다'] : [C.head]).forEach(function(t, i){
+      if (i) h.appendChild(document.createTextNode(' '));
+      h.appendChild(document.createElement('span')).textContent = t;
+    });
   }
 
   /* 퍼즐 상태 + 스냅 링 펄스 (제미나이 제안) */
@@ -600,27 +632,37 @@ var LinkCodec = (function () {
     size(); scatter(); shape(); ui(); draw();
   }
 
+  // 남은 조각은 퍼즐판을 가리지 않게 여백에 줄여 놓고, 집으면 원래 크기로 커진다
+  var tray = 1;
   function scatter(){
-    var land = W > bw*2.1, cw = bw/cols, ch = bh/rows, n = P.length;
-    for (var i=0; i<P.length; i++) {
-      var p = P[i], x, y;
-      if (land) {
-        var L = i%2, k = i>>1, m = Math.ceil(n/2);
-        var cc = Math.max(1, Math.min(Math.floor(((W-bw)/2-10)/(cw*.95)), n>12?3:2));
-        var rr = Math.ceil(m/cc), sw = (W-bw)/2;
-        x = (L ? bx+bw : 0) + sw*((k%cc)+.5)/cc;
-        y = H*(Math.floor(k/cc)+.55)/(rr+.1);
-      } else {
-        var cc2 = n>12 ? 6 : 5, rr2 = Math.ceil(n/cc2);
-        var top = by + bh - ch*.08, bot = H - ch*.5;
-        if (bot < top + 10) bot = top + 10;
-        x = cw*.45 + (W - cw*.9)*((i%cc2) + .5*(Math.floor(i/cc2)%2) + .1)/(cc2-.4);
-        y = top + (bot-top)*(rr2>1 ? Math.floor(i/cc2)/(rr2-1) : .5);
-      }
-      p.u = (x + (Math.random()-.5)*cw*.12)/W;
-      p.v = (y + (Math.random()-.5)*ch*.12)/H;
-    }
+    P.forEach(function(p, i){ p.slot = i; p.tray = true; p.j = [Math.random()-.5, Math.random()-.5]; });
+    place();
   }
+  function place(){
+    if (!bw || !P.length) return;
+    var cw = bw/cols, ch = bh/rows, n = P.length, side = W > H*1.25;
+    var aw = side ? (W-bw)/2 - 20 : W - 16, top = side ? 6 : by + bh + 14, ah = H - top - 6, m = side ? Math.ceil(n/2) : n;
+    var best = 0, cc = 1, gap = side ? 1.45 : 1.3;
+    for (var c=1; c<=m; c++) {
+      var z = Math.min(aw/c/(cw*gap), ah/Math.ceil(m/c)/(ch*gap));
+      if (z > best) { best = z; cc = c; }
+    }
+    tray = Math.min(1, best);
+    var rr = Math.ceil(m/cc), sw = aw/cc, sh = ah/rr;
+    P.forEach(function(p){
+      if (p.ok || !p.tray) return;
+      var k = side ? p.slot>>1 : p.slot, row = Math.floor(k/cc);
+      var x0 = side ? (p.slot%2 ? W-aw-4 : 4) : 8, count = side && p.slot%2 ? Math.floor(n/2) : m;
+      var inRow = Math.min(cc, count - row*cc);
+      p.u = (x0 + aw/2 + sw*((k%cc) - (inRow-1)/2) + p.j[0]*sw*.08)/W;
+      p.v = (top + sh*(row+.5) + p.j[1]*sh*.08)/H;
+    });
+  }
+  function onBoard(p){
+    var x = p.u*W, y = p.v*H;
+    return x > bx-8 && x < bx+bw+8 && y > by-8 && y < by+bh+8;
+  }
+  function zoom(p){ return p.ok || (drag && drag.p === p) || !p.tray ? 1 : tray; }
 
   function shape(){
     if (!pic || !bw || !bh) return;
@@ -661,16 +703,16 @@ var LinkCodec = (function () {
     D = Math.min(window.devicePixelRatio || 1, 2.5);
     cv.width = Math.round(W*D); cv.height = Math.round(H*D);
     var wide = W > H*1.25;
-    var mh = (done || wide) ? H*.94 : H*.68;
+    var mh = (done || wide) ? H*.94 : H*.64;
     bw = Math.min(W*.9, mh*.8);
     bh = bw/.8;
     bx = (W - bw)/2;
-    by = (done || wide) ? (H - bh)/2 : 6;
+    by = (done || wide) ? (H - bh)/2 : 8;
     pic = document.createElement('canvas');
     pic.width = Math.max(1, Math.round(bw*D));
     pic.height = Math.max(1, Math.round(bh*D));
     pic.getContext('2d').drawImage(img, 0, 0, pic.width, pic.height);
-    if (P.length) { shape(); draw(); }
+    if (P.length) { if (!drag) place(); shape(); draw(); }
   }
 
   function spawnRing(x, y){
@@ -730,7 +772,7 @@ var LinkCodec = (function () {
         g.shadowBlur=(isDrag?16:6)*D;
         g.shadowOffsetY=(isDrag?9:3)*D;
       }
-      var z = isDrag ? 1.06 : 1;
+      var z = isDrag ? 1.04 : zoom(p);
       g.drawImage(p.k, xy[0]-p.w*z/2, xy[1]-p.h*z/2, p.w*z, p.h*z);
       g.shadowColor='rgba(0,0,0,0)';
     }
@@ -812,11 +854,10 @@ var LinkCodec = (function () {
     var k = 0; for (var i=0; i<P.length; i++) if (P[i].ok) k++;
     var pct = P.length ? Math.round((k / P.length) * 100) : 0;
     $('prog-fill').style.width = (done ? 100 : pct) + '%';
-    $('stat').textContent = done ? C.end : (P.length + '조각 중 ' + k + '조각을 맞췄습니다');
+    $('stat').textContent = done ? C.end : k ? '남은 조각 ' + (P.length - k) + '개' : '조각을 끌어 맞추면 입체 연하장이 펼쳐집니다.';
     document.querySelectorAll('.play').forEach(function(e){ e.hidden = done; });
     document.querySelectorAll('.end').forEach(function(e){ e.hidden = !done; });
     document.querySelectorAll('[data-n]').forEach(function(e){ e.setAttribute('aria-pressed', +e.dataset.n === P.length); });
-    $('sub').textContent = done ? '카드를 좌우로 살짝 기울여 보세요!' : '조각을 끌어 맞추면 3D 연하장이 펼쳐집니다.';
   }
 
   function atXY(clientX, clientY){
@@ -833,9 +874,9 @@ var LinkCodec = (function () {
     var hit = null;
     for (var i=P.length-1; i>=0 && !hit; i--) {
       var p = P[i]; if (p.ok || !p.s) continue;
-      var ab = pos(p);
+      var ab = pos(p), z = zoom(p);
       g.setTransform(1,0,0,1,0,0);
-      if (g.isPointInPath(p.s, x-ab[0], y-ab[1])) hit = p;
+      if (g.isPointInPath(p.s, (x-ab[0])/z, (y-ab[1])/z)) hit = p;
     }
     if (hit) return hit;
     // 손가락이 살짝 빗나가도 가까운 조각을 잡기 (클로드 제안)
@@ -843,7 +884,7 @@ var LinkCodec = (function () {
     for (var j=P.length-1; j>=0; j--) {
       var q = P[j]; if (q.ok) continue;
       var ab2 = pos(q);
-      var d = Math.hypot(ab2[0]-x, ab2[1]-y) - Math.min(cw, ch)/2;
+      var d = Math.hypot(ab2[0]-x, ab2[1]-y) - Math.min(cw, ch)*zoom(q)/2;
       if (d < min) { min = d; best = q; }
     }
     return best;
@@ -854,8 +895,8 @@ var LinkCodec = (function () {
     var hit = findHit(x, y);
     if (!hit) return;
     P.splice(P.indexOf(hit), 1); P.push(hit);
-    var ab2 = pos(hit);
-    drag = {p:hit, dx:ab2[0]-x, dy:ab2[1]-y, id:id, isMouse:!!isMouse};
+    var ab2 = pos(hit), z = zoom(hit);
+    drag = {p:hit, dx:(ab2[0]-x)/z, dy:(ab2[1]-y)/z, id:id, isMouse:!!isMouse};
     try { if (cv.setPointerCapture && id != null && typeof id === 'number') cv.setPointerCapture(id); } catch(e){}
     ac(); draw();
   }
@@ -871,7 +912,7 @@ var LinkCodec = (function () {
     drag = null;
     var xy = pos(p), ab = home(p);
     if (Math.hypot(xy[0]-ab[0], xy[1]-ab[1]) < tol) put(p);
-    else draw();
+    else { p.tray = !onBoard(p); draw(); }
   }
 
   if (window.PointerEvent) {
@@ -1041,7 +1082,7 @@ var LinkCodec = (function () {
   $('copy').onclick = function(){ shareOrCopy($('flink').value, $('flink').value); };
   $('copy2').onclick = function(){
     var a = form();
-    shareOrCopy((a[0] ? a[0]+' ' : '') + '새해 연하장을 보내드립니다. 퍼즐을 맞추면 3D 연하장이 펼쳐집니다.\n' + $('flink').value + (a[2] ? '\n' + a[2] : ''), null);
+    shareOrCopy((a[0] ? a[0]+' ' : '') + '새해 연하장을 보내드립니다. 퍼즐을 맞추면 입체 연하장이 펼쳐집니다.\n' + $('flink').value + (a[2] ? '\n' + a[2] : ''), null);
   };
   document.querySelector('#make form').onsubmit = function(e){ e.preventDefault(); };
 
